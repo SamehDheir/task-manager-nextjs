@@ -12,12 +12,13 @@ import {
   DropResult,
 } from "@hello-pangea/dnd";
 
-type Task = {
+// Define Task type locally since '../types' is missing
+export type Task = {
   _id: string;
   title: string;
-  description?: string;
-  status?: string;
-  priority?: string;
+  description: string;
+  priority: "low" | "medium" | "high";
+  status: "todo" | "in-progress" | "done";
   dueDate?: string;
   createdAt: string;
   completed?: boolean;
@@ -82,10 +83,9 @@ function CardTask() {
         completed: updatedTask.completed,
       });
 
-      // التأكد أن البيانات المحدثة متوافقة مع التنسيق العام للمهمة
       const updatedFormatted: Task = {
         ...updatedTask,
-        ...updated, // يفضل أن يحتوي هذا على كل القيم المحدثة من السيرفر
+        ...updated,
       };
 
       setTasks((prev) =>
@@ -98,7 +98,6 @@ function CardTask() {
       toast.error("Failed to update task");
     }
   };
-
 
   const handleDelete = async (id: string) => {
     try {
@@ -190,7 +189,7 @@ function CardTask() {
         isOpen={!!editTask}
         task={editTask}
         onClose={() => setEditTask(null)}
-        onSave={handleUpdateTask}
+        onSave={handleUpdateTask} // الآن يقبل async دالة
       />
 
       <DragDropContext onDragEnd={handleDragEnd}>
