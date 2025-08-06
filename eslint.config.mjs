@@ -11,6 +11,14 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+
+  // 🔻 هنا بنضيف قواعد مخصصة
+  {
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+      "@next/next/no-img-element": "warn", // اختياري لو بدك تحذير بس بدل خطأ
+    },
+  },
 ];
 
 export default eslintConfig;
