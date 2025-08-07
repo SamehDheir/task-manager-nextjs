@@ -29,21 +29,28 @@ export async function signup(userData: {
 }
 
 export async function signin(userData: { email: string; password: string }) {
-  const res = await fetch(`${API_BASE_URL}/auth/signin`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify(userData),
-  });
+  try {
+    const res = await fetch(`${API_BASE_URL}/auth/signin`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify(userData),
+    });
 
-  const data = await res.json();
+    const data = await res.json();
 
-  if (!res.ok) {
-    throw new Error(data.message || "Failed to signin");
+    if (!res.ok) {
+      toast.error(data.message || "Failed to signin");
+      return;
+    }
+
+    toast.success("Signin successful 🎉");
+    return data;
+  } catch (error: any) {
+    toast.error(error.message || "Something went wrong during signin");
   }
-  toast.success("Signup successful 🎉");
-  return data;
 }
+
 
 // Logout
 
